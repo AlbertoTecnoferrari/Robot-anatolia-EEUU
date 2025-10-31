@@ -194,7 +194,10 @@ IF PulisciMemoria AND NOT PulisciMemoriaDone THEN		// Pulizia delle variabili lo
 	memset(ADR(Spessore_Lastra_Inclinata_lado_A_B), 0 , SIZEOF(Spessore_Lastra_Inclinata_lado_A_B));memset(ADR(Spessore_Lastra_Inclinata_Cumulato_A_B), 0 , SIZEOF(Spessore_Lastra_Inclinata_Cumulato_A_B));
 	
 	memset(ADR(Spessore_Lastra), 0 , SIZEOF(Spessore_Lastra));memset(ADR(Spessore_Lastra_Cumulato), 0 , SIZEOF(Spessore_Lastra_Cumulato));
+	
+	
 	memset(ADR(YCoordinataAppoggioLastra), 0 , SIZEOF(YCoordinataAppoggioLastra));memset(ADR(ZCoordinataAppoggioLastra), 0 , SIZEOF(ZCoordinataAppoggioLastra));
+	memset(ADR(YCoordinataAppoggioLastra_A_B), 0 , SIZEOF(YCoordinataAppoggioLastra_A_B));memset(ADR(ZCoordinataAppoggioLastra_A_B), 0 , SIZEOF(ZCoordinataAppoggioLastra_A_B));
 	
 	memset(ADR(B), 0 , SIZEOF(B));memset(ADR(b1), 0 , SIZEOF(b1));memset(ADR(h1), 0 , SIZEOF(h1));
 	memset(ADR(Yd1), 0 , SIZEOF(Yd1));memset(ADR(Zd1), 0 , SIZEOF(Zd1));
@@ -210,6 +213,12 @@ IF PulisciMemoria AND NOT PulisciMemoriaDone THEN		// Pulizia delle variabili lo
 	memset(ADR(XInternoLastra), 0 , SIZEOF(XInternoLastra));memset(ADR(YInternoLastra), 0 , SIZEOF(YInternoLastra));memset(ADR(ZInternoLastra), 0 , SIZEOF(ZInternoLastra));
 	memset(ADR(XCentroLastra), 0 , SIZEOF(XCentroLastra));memset(ADR(YCentroLastra), 0 , SIZEOF(YCentroLastra));memset(ADR(ZCentroLastra), 0 , SIZEOF(ZCentroLastra));
 	memset(ADR(XEsternoLastra), 0 , SIZEOF(XEsternoLastra));memset(ADR(YEsternoLastra), 0 , SIZEOF(YEsternoLastra));memset(ADR(ZEsternoLastra), 0 , SIZEOF(ZEsternoLastra));
+	
+	memset(ADR(XInternoLastra_A_B), 0 , SIZEOF(XInternoLastra_A_B));memset(ADR(YInternoLastra_A_B), 0 , SIZEOF(YInternoLastra_A_B));memset(ADR(ZInternoLastra_A_B), 0 , SIZEOF(ZInternoLastra_A_B));
+	memset(ADR(XCentroLastra_A_B), 0 , SIZEOF(XCentroLastra_A_B));memset(ADR(YCentroLastra_A_B), 0 , SIZEOF(YCentroLastra_A_B));memset(ADR(ZCentroLastra_A_B), 0 , SIZEOF(ZCentroLastra_A_B));
+	memset(ADR(XEsternoLastra_A_B), 0 , SIZEOF(XEsternoLastra_A_B));memset(ADR(YEsternoLastra_A_B), 0 , SIZEOF(YEsternoLastra_A_B));memset(ADR(ZEsternoLastra_A_B), 0 , SIZEOF(ZEsternoLastra_A_B));
+	
+	
 	memset(ADR(Supporto), 0 , SIZEOF(Supporto));
 	memset(ADR(Materiale), 0 , SIZEOF(Materiale));
 	memset(ADR(TipoElementoDep), 99 , SIZEOF(TipoElementoDep));
@@ -228,6 +237,9 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 	memset(ADR(Errore), 0 , SIZEOF(Errore));
 	memset(ADR(OrdineDepositoSxDx), 0 , SIZEOF(OrdineDepositoSxDx));
 	memset(ADR(Spessore_Lastra_Inclinata), 0 , SIZEOF(Spessore_Lastra_Inclinata));memset(ADR(Spessore_Lastra_Inclinata_Cumulato), 0 , SIZEOF(Spessore_Lastra_Inclinata_Cumulato));
+	
+	memset(ADR(Spessore_Lastra_Inclinata_lado_A_B), 0 , SIZEOF(Spessore_Lastra_Inclinata_lado_A_B));memset(ADR(Spessore_Lastra_Inclinata_Cumulato_A_B), 0 , SIZEOF(Spessore_Lastra_Inclinata_Cumulato_A_B));
+	
 	memset(ADR(Spessore_Lastra), 0 , SIZEOF(Spessore_Lastra));memset(ADR(Spessore_Lastra_Cumulato), 0 , SIZEOF(Spessore_Lastra_Cumulato));
 	memset(ADR(YCoordinataAppoggioLastra), 0 , SIZEOF(YCoordinataAppoggioLastra));memset(ADR(ZCoordinataAppoggioLastra), 0 , SIZEOF(ZCoordinataAppoggioLastra));
 	memset(ADR(B), 0 , SIZEOF(B));memset(ADR(b1), 0 , SIZEOF(b1));memset(ADR(h1), 0 , SIZEOF(h1));
@@ -257,7 +269,7 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 	memset(ADR(XCentroLastra_A_B), 0 , SIZEOF(XCentroLastra_A_B));memset(ADR(YCentroLastra_A_B), 0 , SIZEOF(YCentroLastra_A_B));memset(ADR(ZCentroLastra_A_B), 0 , SIZEOF(ZCentroLastra_A_B));
 	
 	memset(ADR(XEsternoLastra), 0 , SIZEOF(XEsternoLastra));memset(ADR(YEsternoLastra), 0 , SIZEOF(YEsternoLastra));memset(ADR(ZEsternoLastra), 0 , SIZEOF(ZEsternoLastra));
-	memset(ADR(XEsternoLastra), 0 , SIZEOF(XEsternoLastra_A_B));memset(ADR(YEsternoLastra_A_B), 0 , SIZEOF(YEsternoLastra_A_B));memset(ADR(ZEsternoLastra_A_B), 0 , SIZEOF(ZEsternoLastra_A_B));
+	memset(ADR(XEsternoLastra_A_B), 0 , SIZEOF(XEsternoLastra_A_B));memset(ADR(YEsternoLastra_A_B), 0 , SIZEOF(YEsternoLastra_A_B));memset(ADR(ZEsternoLastra_A_B), 0 , SIZEOF(ZEsternoLastra_A_B));
 
 	// Definizione del tipo di deposito a seconda del tipo di supporto utilizzato
 	CASE Supporto.Tipologia OF
@@ -599,34 +611,34 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 				IF CalculoEstacionPickinPiezasDiferentes AND Supporto.Tipologia = CAVALLETTO THEN 
 					Fun_PiezaLadoCaballete(Nu_PiezaGlobal:= counter2 , Grados:= ADR(LadoRegistarFor) , 
 														Nu_pieza_LadoA=>NuPieza_A , Nu_pieza_LadoB=> NuPieza_B  );
-				CASE Supporto.TipoTrabajoLado_Cavallete OF
-					0:
-						CASE LadoRegistarFor OF
-							0 :
-								IF NuPieza_A = 1 THEN 
-								;	
-								ELSE 
-								Spessore_Lastra_Inclinata_lado_A_B[NuPieza_A].Lado_A_0Grados := 
-										DimensionesPiezasDifEsPiking[NuPieza_A].DimPieza_LadoA.ZDim / COS(AngoloAlfa_rad);	
-								END_IF
-						  180 :
-						  		IF NuPieza_B = 1 THEN 
-									;
-								ELSE
-									Spessore_Lastra_Inclinata_lado_A_B[NuPieza_B].Lado_B_180Grados := 
-									DimensionesPiezasDifEsPiking[NuPieza_B].DimPieza_LadoB.ZDim / COS(AngoloAlfa_rad);
-								END_IF
-								
+						CASE Supporto.TipoTrabajoLado_Cavallete OF
+							0:
+								CASE LadoRegistarFor OF
+									0 :
+										IF NuPieza_A = 1 THEN 
+										;	
+										ELSE 
+										Spessore_Lastra_Inclinata_lado_A_B[NuPieza_A].Lado_A_0Grados := 
+												DimensionesPiezasDifEsPiking[NuPieza_A].DimPieza_LadoA.ZDim / COS(AngoloAlfa_rad);	
+										END_IF
+								  180 :
+										IF NuPieza_B = 1 THEN 
+											;
+										ELSE
+											Spessore_Lastra_Inclinata_lado_A_B[NuPieza_B].Lado_B_180Grados := 
+											DimensionesPiezasDifEsPiking[NuPieza_B].DimPieza_LadoB.ZDim / COS(AngoloAlfa_rad);
+										END_IF
+										
+								END_CASE
+							1: 
+								Spessore_Lastra_Inclinata_lado_A_B[counter2].Lado_A_0Grados := 
+												DimensionesPiezasDifEsPiking[counter2-1].DimPieza_LadoA.ZDim / COS(AngoloAlfa_rad);
+								;
+							2: 
+								Spessore_Lastra_Inclinata_lado_A_B[counter2].Lado_B_180Grados := 
+												DimensionesPiezasDifEsPiking[counter2-1].DimPieza_LadoB.ZDim / COS(AngoloAlfa_rad);
+								;
 						END_CASE
-					1: 
-						Spessore_Lastra_Inclinata_lado_A_B[counter2].Lado_A_0Grados := 
-										DimensionesPiezasDifEsPiking[counter2-1].DimPieza_LadoA.ZDim / COS(AngoloAlfa_rad);
-						;
-					2: 
-						Spessore_Lastra_Inclinata_lado_A_B[counter2].Lado_B_180Grados := 
-										DimensionesPiezasDifEsPiking[counter2-1].DimPieza_LadoB.ZDim / COS(AngoloAlfa_rad);
-						;
-				END_CASE
 				ELSIF	CalculoEstacionPickinPiezasDiferentes  AND Supporto.Tipologia <> CAVALLETTO THEN 
 					 Spessore_Lastra_Inclinata[counter2] := DimensionesPiezasDifEsPiking[counter2-1].DimPieza_LadoB.ZDim / COS(AngoloAlfa_rad);
 				ELSE
@@ -737,7 +749,7 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 								Zd1_A_B[counter2].Lado_B_180Grados := DimensionesPiezasDifEsPiking[counter2].DimPieza_LadoB.ZDim  * SIN (AngoloAlfa_rad);			// Spostamento esterno lastra da interno lastra in Z	
 						END_CASE
 					ELSIF Supporto.Tipologia <> CAVALLETTO THEN 
-						Yd1_A_B[counter2].Lado_B_180Grados := DimensionesPiezasDifEsPiking[counter2].DimPieza_LadoB.ZDim / 2 * COS (AngoloAlfa_rad);		// Spostamento Centro lastra da interno lastra in Y
+								Yd1_A_B[counter2].Lado_B_180Grados := DimensionesPiezasDifEsPiking[counter2].DimPieza_LadoB.ZDim / 2 * COS (AngoloAlfa_rad);		// Spostamento Centro lastra da interno lastra in Y
 								Zd1_A_B[counter2].Lado_B_180Grados := DimensionesPiezasDifEsPiking[counter2].DimPieza_LadoB.ZDim  / 2 * SIN (AngoloAlfa_rad);		// Spostamento Centro lastra da interno lastra in Z
 								Yd2_A_B[counter2].Lado_B_180Grados := DimensionesPiezasDifEsPiking[counter2].DimPieza_LadoB.ZDim   * COS (AngoloAlfa_rad);			// Spostamento esterno lastra da interno lastra in Y
 								Zd1_A_B[counter2].Lado_B_180Grados := DimensionesPiezasDifEsPiking[counter2].DimPieza_LadoB.ZDim  * SIN (AngoloAlfa_rad);			// Spostamento esterno lastra da interno lastra in Z	
@@ -954,13 +966,13 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 					END_CASE
 				ELSIF CalculoEstacionPickinPiezasDiferentes AND Supporto.Tipologia <> CAVALLETTO THEN 
 					 
-					XCentroLastra[counter2] := Supporto.XDim/2;
-					YCentroLastra[counter2] := YInternoLastra[counter2] + Yd1[counter2];
-					ZCentroLastra[counter2] := ZInternoLastra[counter2] + Zd1[counter2];
+					XCentroLastra_A_B[counter2] := Supporto.XDim/2;
+					YCentroLastra_A_B[counter2] := YInternoLastra_A_B[counter2] + Yd1[counter2];
+					ZCentroLastra_A_B[counter2] := ZInternoLastra_A_B[counter2] + Zd1[counter2];
 					
-					XEsternoLastra[counter2] := Supporto.XDim/2;
-					YEsternoLastra[counter2] := YInternoLastra[counter2] + Yd2[counter2];	
-					ZEsternoLastra[counter2] := ZInternoLastra[counter2] + Zd2[counter2];
+					XEsternoLastra_A_B[counter2] := Supporto.XDim/2;
+					YEsternoLastra_A_B[counter2] := YInternoLastra_A_B[counter2] + Yd2[counter2];	
+					ZEsternoLastra_A_B[counter2] := ZInternoLastra_A_B[counter2] + Zd2[counter2];
 				END_IF
 				
 			END_FOR;
@@ -1685,14 +1697,24 @@ END_IF
       <LineId Id="8727" Count="11" />
       <LineId Id="9828" Count="0" />
       <LineId Id="8739" Count="1" />
-      <LineId Id="8742" Count="2" />
+      <LineId Id="8742" Count="1" />
+      <LineId Id="12037" Count="1" />
+      <LineId Id="8744" Count="0" />
+      <LineId Id="12035" Count="0" />
       <LineId Id="9852" Count="0" />
       <LineId Id="8745" Count="5" />
       <LineId Id="9831" Count="0" />
       <LineId Id="8751" Count="0" />
       <LineId Id="9833" Count="0" />
       <LineId Id="9830" Count="0" />
-      <LineId Id="8752" Count="25" />
+      <LineId Id="8752" Count="3" />
+      <LineId Id="12029" Count="0" />
+      <LineId Id="12033" Count="1" />
+      <LineId Id="12030" Count="2" />
+      <LineId Id="8756" Count="17" />
+      <LineId Id="12039" Count="1" />
+      <LineId Id="12042" Count="0" />
+      <LineId Id="8774" Count="3" />
       <LineId Id="9835" Count="0" />
       <LineId Id="9834" Count="0" />
       <LineId Id="8778" Count="0" />

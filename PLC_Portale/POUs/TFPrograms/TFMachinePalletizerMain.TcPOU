@@ -1260,6 +1260,7 @@ MachinePalletizerModules.AX_Z.SpazioInteventoPX					:= HMI_SpazioInterventoTasto
 
 MachinePalletizerModules.AX_Z.IN.Px_Touch_1			 		:= Ok_sensores_Tastator OR (Re_In_TastatorePinza[1]  AND Re_In_TastatorePinza[2]) ;
 MachinePalletizerModules.AX_Z.IN.Px_Touch_2			 		:= Ok_sensores_Tastator OR (Re_In_TastatorePinza[3]  AND Re_In_TastatorePinza[4]) ;
+MachinePalletizerModules.AX_Z.IN.Px_NuTouch 				:= Ok_sensores_Tastator_Fb;
 //MachinePalletizerModules.AX_Z.IN.PX_TouchEmergency_1		:= I_TastatoreEmergenzaPinza_1 AND I_TastatoreEmergenzaPinza_2 AND I_TastatoreEmergenzaPinza_3 AND I_TastatoreEmergenzaPinza_4 OR NOT TouchErrorEnable;
 MachinePalletizerModules.AX_Z.IN.PX_TouchEmergency_1		:= (Re_In_TastatoreEmergenzaPinza[1] AND Re_In_TastatoreEmergenzaPinza[2] ) OR NOT TouchErrorEnable;
 MachinePalletizerModules.AX_Z.IN.PX_TouchEmergency_2		:= (Re_In_TastatoreEmergenzaPinza[3] AND Re_In_TastatoreEmergenzaPinza[4]) OR NOT TouchErrorEnable;;
@@ -7959,7 +7960,9 @@ END_IF
       <LineId Id="8964" Count="1" />
       <LineId Id="9133" Count="0" />
       <LineId Id="9135" Count="1" />
-      <LineId Id="8531" Count="20" />
+      <LineId Id="8531" Count="19" />
+      <LineId Id="9190" Count="0" />
+      <LineId Id="8551" Count="0" />
       <LineId Id="9137" Count="0" />
       <LineId Id="8552" Count="33" />
       <LineId Id="9090" Count="1" />
