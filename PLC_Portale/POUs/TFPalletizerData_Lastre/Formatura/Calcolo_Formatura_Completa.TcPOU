@@ -490,14 +490,14 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 					END_IF
 					
 				ELSE 
-					IF  Supporto.Tipologia = CAVALLETTO THEN 
+					IF  Supporto.Tipologia = ErrDimensioneCassa THEN 
 						IF (Supporto.HMAX + 30 <= Materiale[TipoElementoDep[counter1]].YDim) OR (Supporto.XDim+30 <= Materiale[TipoElementoDep[counter1]].XDim) THEN
 							Errore := ErrDimensionCaballete;
 						RETURN;
 						END_IF
 					ELSIF Supporto.Tipologia <> CAVALLETTO  THEN
 						IF (Supporto.HMAX + 30 <= Materiale[TipoElementoDep[counter1]].YDim) (*OR (Supporto.XDim+30 <= Materiale[TipoElementoDep[counter1]].XDim )*) THEN
-							Errore := ErrDimensionesBundel;
+							Errore := ErrDimensioneCassa;
 						RETURN;
 						END_IF
 					END_IF 
@@ -599,7 +599,7 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 			
 			// Calcolo lo spessore di ogni singola lastra/falda depositata sul lato della cavallina
 			Spessore_Lastra_Inclinata[1] := 0;
-			IF CalculoEstacionPickinPiezasDiferentes THEN 
+			IF CalculoEstacionPickinPiezasDiferentes AND  Supporto.Tipologia = CAVALLETTO  THEN 
 				Inicio := 1 ;
 				
 				ELSE
@@ -640,7 +640,7 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 								;
 						END_CASE
 				ELSIF	CalculoEstacionPickinPiezasDiferentes  AND Supporto.Tipologia <> CAVALLETTO THEN 
-					 Spessore_Lastra_Inclinata[counter2] := DimensionesPiezasDifEsPiking[counter2-1].DimPieza_LadoB.ZDim / COS(AngoloAlfa_rad);
+					 Spessore_Lastra_Inclinata_lado_A_B[counter2].Lado_B_180Grados := DimensionesPiezasDifEsPiking[counter2-1].DimPieza_LadoB.ZDim / COS(AngoloAlfa_rad);
 				ELSE
 					 
 					Spessore_Lastra_Inclinata[counter2] := Materiale[TipoElementoDep[counter2-1]].ZDim / COS(AngoloAlfa_rad);
@@ -673,9 +673,9 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 				END_IF
 				
 			ELSIF CalculoEstacionPickinPiezasDiferentes AND Supporto.Tipologia <> CAVALLETTO THEN 
-				Spessore_Lastra_Inclinata_Cumulato[counter2] := 
-												Spessore_Lastra_Inclinata_Cumulato[counter2]
-														+	Spessore_Lastra_Inclinata[counter1];
+				Spessore_Lastra_Inclinata_Cumulato_A_B[counter2].Lado_B_180Grados := 
+												Spessore_Lastra_Inclinata_lado_A_B[counter2].Lado_B_180Grados
+														+	Spessore_Lastra_Inclinata_lado_A_B[counter1].Lado_B_180Grados;
 			END_IF
 			// Numero di possibili lastre sul singolo lato
 			//FOR counter1:=1 TO MAXFORMINGSLAB/2 BY 1 DO
@@ -966,13 +966,17 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 					END_CASE
 				ELSIF CalculoEstacionPickinPiezasDiferentes AND Supporto.Tipologia <> CAVALLETTO THEN 
 					 
-					XCentroLastra_A_B[counter2] := Supporto.XDim/2;
-					YCentroLastra_A_B[counter2] := YInternoLastra_A_B[counter2] + Yd1[counter2];
-					ZCentroLastra_A_B[counter2] := ZInternoLastra_A_B[counter2] + Zd1[counter2];
+					XCentroLastra_A_B[counter2].Lado_B_180Grados := Supporto.XDim/2;
+					YCentroLastra_A_B[counter2].Lado_B_180Grados := YInternoLastra_A_B[counter2].Lado_B_180Grados 
+															+ Yd1_A_B[counter2].Lado_B_180Grados;
+					ZCentroLastra_A_B[counter2].Lado_B_180Grados := ZInternoLastra_A_B[counter2].Lado_B_180Grados 
+															+ Zd1_A_B[counter2].Lado_B_180Grados;
 					
-					XEsternoLastra_A_B[counter2] := Supporto.XDim/2;
-					YEsternoLastra_A_B[counter2] := YInternoLastra_A_B[counter2] + Yd2[counter2];	
-					ZEsternoLastra_A_B[counter2] := ZInternoLastra_A_B[counter2] + Zd2[counter2];
+					XEsternoLastra_A_B[counter2].Lado_B_180Grados := Supporto.XDim/2;
+					YEsternoLastra_A_B[counter2].Lado_B_180Grados := YInternoLastra_A_B[counter2].Lado_B_180Grados 
+															+ Yd2_A_B[counter2].Lado_B_180Grados;	
+					ZEsternoLastra_A_B[counter2].Lado_B_180Grados := ZInternoLastra_A_B[counter2].Lado_B_180Grados 
+															+ Zd2_A_B[counter2].Lado_B_180Grados;
 				END_IF
 				
 			END_FOR;
@@ -982,7 +986,7 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 				FormingSlab.PElement[counter1].Typology := TERMINATORE;
 			END_FOR
 		//#########################aqui for	
-		IF HabiCalTodasCordenadas AND NOT CalculoEstacionPickinPiezasDiferentes THEN
+		IF HabiCalTodasCordenadas OR  CalculoEstacionPickinPiezasDiferentes THEN
 				F_ini := 1 ;
 				F_Fin := 4 ;
 		ELSIF  CalculoEstacionPickinPiezasDiferentes THEN
@@ -1872,8 +1876,14 @@ END_IF
       <LineId Id="11126" Count="0" />
       <LineId Id="11122" Count="0" />
       <LineId Id="9303" Count="0" />
-      <LineId Id="9782" Count="6" />
+      <LineId Id="9782" Count="2" />
+      <LineId Id="12043" Count="0" />
+      <LineId Id="9785" Count="0" />
+      <LineId Id="12044" Count="0" />
+      <LineId Id="9786" Count="2" />
+      <LineId Id="12045" Count="0" />
       <LineId Id="9781" Count="0" />
+      <LineId Id="12046" Count="0" />
       <LineId Id="9304" Count="14" />
       <LineId Id="11156" Count="1" />
       <LineId Id="11153" Count="0" />
