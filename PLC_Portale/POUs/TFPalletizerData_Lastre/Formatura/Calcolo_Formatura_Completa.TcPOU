@@ -658,25 +658,29 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 					END_FOR
 				END_IF
 			END_IF
-			IF CalculoEstacionPickinPiezasDiferentes AND Supporto.Tipologia = CAVALLETTO THEN 
+			
+			
+			
 				IF (Spessore_Lastra_Inclinata_Cumulato_A_B[2].Lado_A_0Grados = 0) THEN
 					FOR counter2:=1 TO MAXFORMINGSLAB/2 BY 1 DO
 						FOR counter1 := 1 TO counter2 BY 1 DO
-							Spessore_Lastra_Inclinata_Cumulato_A_B[counter2].Lado_A_0Grados := 
-												Spessore_Lastra_Inclinata_Cumulato_A_B[counter2].Lado_A_0Grados
-														+	Spessore_Lastra_Inclinata_lado_A_B[counter1].Lado_A_0Grados;
-							Spessore_Lastra_Inclinata_Cumulato_A_B[counter2].Lado_B_180Grados := 
+							IF CalculoEstacionPickinPiezasDiferentes AND Supporto.Tipologia = CAVALLETTO THEN 
+								Spessore_Lastra_Inclinata_Cumulato_A_B[counter2].Lado_A_0Grados := 
+													Spessore_Lastra_Inclinata_Cumulato_A_B[counter2].Lado_A_0Grados
+															+	Spessore_Lastra_Inclinata_lado_A_B[counter1].Lado_A_0Grados;
+								Spessore_Lastra_Inclinata_Cumulato_A_B[counter2].Lado_B_180Grados := 
+													Spessore_Lastra_Inclinata_Cumulato_A_B[counter2].Lado_B_180Grados
+															+	Spessore_Lastra_Inclinata_lado_A_B[counter1].Lado_B_180Grados;
+							ELSIF CalculoEstacionPickinPiezasDiferentes AND Supporto.Tipologia <> CAVALLETTO THEN 
+											Spessore_Lastra_Inclinata_Cumulato_A_B[counter2].Lado_B_180Grados := 
 												Spessore_Lastra_Inclinata_Cumulato_A_B[counter2].Lado_B_180Grados
 														+	Spessore_Lastra_Inclinata_lado_A_B[counter1].Lado_B_180Grados;
+							END_IF
 						END_FOR
 					END_FOR
 				END_IF
 				
-			ELSIF CalculoEstacionPickinPiezasDiferentes AND Supporto.Tipologia <> CAVALLETTO THEN 
-				Spessore_Lastra_Inclinata_Cumulato_A_B[counter2].Lado_B_180Grados := 
-												Spessore_Lastra_Inclinata_lado_A_B[counter2].Lado_B_180Grados
-														+	Spessore_Lastra_Inclinata_lado_A_B[counter1].Lado_B_180Grados;
-			END_IF
+			
 			// Numero di possibili lastre sul singolo lato
 			//FOR counter1:=1 TO MAXFORMINGSLAB/2 BY 1 DO
 				//IF (OrdineDeposito[counter1] <> e_Tipo_Elemento_Da_Lavorare.NOT_DEFINED AND OrdineDeposito[counter1] <> TERMINATORE) AND 
@@ -1811,7 +1815,15 @@ END_IF
       <LineId Id="10900" Count="1" />
       <LineId Id="10897" Count="0" />
       <LineId Id="10892" Count="0" />
-      <LineId Id="9057" Count="78" />
+      <LineId Id="9057" Count="18" />
+      <LineId Id="12221" Count="1" />
+      <LineId Id="9076" Count="3" />
+      <LineId Id="12223" Count="0" />
+      <LineId Id="9080" Count="5" />
+      <LineId Id="12234" Count="3" />
+      <LineId Id="12233" Count="0" />
+      <LineId Id="9086" Count="3" />
+      <LineId Id="9094" Count="41" />
       <LineId Id="11075" Count="2" />
       <LineId Id="9136" Count="12" />
       <LineId Id="11079" Count="0" />
