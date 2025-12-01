@@ -5738,7 +5738,7 @@ FOR i:= Iforstart TO Iforend DO
 		END_FOR					
 							  
 										
-												  
+// CALCULOS POSICINES DONDE AGARRA MATERIAL												  
 IF HMI_Forming_FormaturaAttivataWa[NumPostazioneDeposito] AND NOT FormacionesCalculadas 	   THEN
 		idxForm:= IdxLista;		  
 		FOR CalFor := Iforstart TO Iforend DO
