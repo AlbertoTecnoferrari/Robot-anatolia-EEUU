@@ -88,6 +88,7 @@ VAR
 	DD: UINT;
 	HolaCabron :INT ;
 	ForErr: INT;
+	CavalletesEstacionesRobot: UINT;
 END_VAR
 
 
@@ -4896,47 +4897,17 @@ IF MachinePalletizer_TF.IN.Mode.Man AND
 									FOR InPiezasPos := 1 TO Numero_Piezas_estacionPikin DO
 										
 										HMi_DimensionesPiezasWorkAreaDeposito[InPiezasPos].Dim_Horizontal:=
-																				 RequestPickingListFromHMIWorkArea[j].SlabDimension ;		  
+																				 RequestPickingListFromHMIWorkArea[i].SlabDimension ;		  
 									END_FOR
 								END_IF
 							A_FRAME_VERT:	
 								WorkareaState[i].Supporto.Tipologia := e_Tipo_Pallet.CAVALLETTO;
 								NuEstacionesPiking := NuEstacionesPiking + 1 ;	
 								PosCavalleteOrdenPikin[i]	:=  e_Tipo_Pallet.CAVALLETTO;  
-							IF HabilitaEsPiezasAlInicio THEN
-								Numero_Piezas_estacionPikin :=  HMI_NumeroPezziPresentiCavallete[i].HMI_NumeroPezziPresentiPostazione_B_Cavaleto ;		 
-									 
-									FOR InPiezasPos := 1 TO Numero_Piezas_estacionPikin DO
-										HMi_DimensionesPiezasWorkAreaDeposito[InPiezasPos].DimPieza_LadoB:=
-																				 RequestPickingListFromHMIWorkArea[j].SlabDimension ;		  
-									END_FOR
-								END_IF
+							
 							IF HabilitaEsPiezasAlInicio THEN 
 							
-								Numero_Piezas_estacionPikin := HMI_NumeroPezziPresentiCavallete[i].HMI_NumeroPezziPresentiPostazione_A_Cavaleto 
-										+ HMI_NumeroPezziPresentiCavallete[i].HMI_NumeroPezziPresentiPostazione_A_Cavaleto ;
-							(*	FOR InPiezasPos := 1 TO Numero_Piezas_estacionPikin DO
-								Fun_PiezaLadoCaballete(Nu_PiezaGlobal:= InPiezasPos , Nu_pieza_LadoA=> P_ladoA , Nu_pieza_LadoB=> P_ladoB 
-																			, Grados := ADR(LadoRegistar));
-									CASE HMI_WorkAreaDataPicking[i].TipoTrabajoLado_Cavallete OF
-		  								0: 
-											CASE LadoRegistar OF
-												0:
-													HMi_DimensionesPiezasWorkAreaDeposito[P_ladoA].DimPieza_LadoA :=
-																			 RequestPickingListFromHMIWorkArea[i].SlabDimension ;
-											  180:
-													HMi_DimensionesPiezasWorkAreaDeposito[P_ladoB].DimPieza_LadoB:=
-																			 RequestPickingListFromHMIWorkArea[i].SlabDimension ;
-											END_CASE
-										1:
-											HMi_DimensionesPiezasWorkAreaDeposito[InPiezasPos].DimPieza_LadoA :=
-																			 RequestPickingListFromHMIWorkArea[i].SlabDimension ;	  
-															
-										2:
-											HMi_DimensionesPiezasWorkAreaDeposito[InPiezasPos].DimPieza_LadoB:=
-																			 RequestPickingListFromHMIWorkArea[i].SlabDimension ;
-									END_CASE
-								END_FOR *)
+								
 								FOR InPiezasPos := 1 TO Numero_Piezas_estacionPikin := HMI_NumeroPezziPresentiCavallete[i].HMI_NumeroPezziPresentiPostazione_A_Cavaleto DO
 										HMi_DimensionesPiezasWorkAreaDeposito[InPiezasPos].DimPieza_LadoA :=
 																			 RequestPickingListFromHMIWorkArea[i].SlabDimension ;	  
@@ -4950,7 +4921,14 @@ IF MachinePalletizer_TF.IN.Mode.Man AND
 	 
 							BUNDLE_VERT:
 								WorkareaState[i].Supporto.Tipologia := e_Tipo_Pallet.BUNDLE;	
-								
+								IF HabilitaEsPiezasAlInicio THEN 
+									Numero_Piezas_estacionPikin :=  HMI_NumeroPezziPresentiPostazione[i] ;		 
+									FOR InPiezasPos := 1 TO Numero_Piezas_estacionPikin DO
+										
+										HMi_DimensionesPiezasWorkAreaDeposito[InPiezasPos].DimPieza_LadoB:=
+																				 RequestPickingListFromHMIWorkArea[i].SlabDimension ;		  
+									END_FOR		  
+								END_IF
 							
 						 ELSE
 								WorkareaState[i].Supporto.Tipologia := e_Tipo_Pallet.CASSA_STANDARD;		   
@@ -5482,7 +5460,7 @@ IF MachinePalletizer_TF.IN.Mode.Man AND
 								  
 					END_IF	//-------->	 //-------> Palet destinoç
 				END_FOR//----------For 1 HMI_WorkAreaDataPicking[i].Destinazione 
-				 CoordenadaPasillo0_Y :=  MAX(  CoordenadaPasillo_Ppick0_Y ,CoordenadaPasillo0_Pplace_Y ) ;
+				CoordenadaPasillo0_Y :=  MAX(  CoordenadaPasillo_Ppick0_Y ,CoordenadaPasillo0_Pplace_Y ) ;
 				CoordenadaPasillo180_Y :=  MAX(  CoordenadaPasillo180_Pplace_Y ,CoordenadaPasillo180_Ppick0_Y ) ;
 				Picking.Cmd_CalcolaLista[IdxLista] := TRUE;
 				HMI_Forming_Attivazione[IdxLista] := TRUE;//attivo nuova formatura
@@ -8854,7 +8832,9 @@ END_IF
       <LineId Id="12" Count="0" />
     </LineIds>
     <LineIds Name="TFMachinePalletizerMain._11_CalcolaListaProduzioneNew">
-      <LineId Id="5131" Count="41" />
+      <LineId Id="5131" Count="4" />
+      <LineId Id="6898" Count="0" />
+      <LineId Id="5137" Count="35" />
       <LineId Id="6709" Count="5" />
       <LineId Id="5174" Count="15" />
       <LineId Id="6480" Count="0" />
@@ -8898,38 +8878,18 @@ END_IF
       <LineId Id="6765" Count="0" />
       <LineId Id="6822" Count="0" />
       <LineId Id="5372" Count="3" />
-      <LineId Id="6823" Count="0" />
-      <LineId Id="6828" Count="1" />
-      <LineId Id="6824" Count="3" />
       <LineId Id="6767" Count="0" />
       <LineId Id="6727" Count="0" />
       <LineId Id="6735" Count="0" />
-      <LineId Id="6743" Count="1" />
-      <LineId Id="6731" Count="0" />
-      <LineId Id="6748" Count="0" />
-      <LineId Id="6755" Count="0" />
-      <LineId Id="6750" Count="0" />
-      <LineId Id="6738" Count="0" />
-      <LineId Id="6756" Count="0" />
-      <LineId Id="6758" Count="0" />
-      <LineId Id="6752" Count="1" />
-      <LineId Id="6759" Count="0" />
-      <LineId Id="6733" Count="0" />
-      <LineId Id="6751" Count="0" />
-      <LineId Id="6757" Count="0" />
-      <LineId Id="6739" Count="0" />
-      <LineId Id="6741" Count="0" />
-      <LineId Id="6760" Count="0" />
-      <LineId Id="6742" Count="0" />
-      <LineId Id="6740" Count="0" />
-      <LineId Id="6761" Count="1" />
-      <LineId Id="6736" Count="0" />
       <LineId Id="6730" Count="0" />
       <LineId Id="6853" Count="6" />
       <LineId Id="6852" Count="0" />
       <LineId Id="6728" Count="1" />
       <LineId Id="6726" Count="0" />
-      <LineId Id="5376" Count="6" />
+      <LineId Id="5376" Count="2" />
+      <LineId Id="6869" Count="4" />
+      <LineId Id="6867" Count="1" />
+      <LineId Id="5379" Count="3" />
       <LineId Id="6836" Count="0" />
       <LineId Id="6842" Count="0" />
       <LineId Id="6838" Count="2" />

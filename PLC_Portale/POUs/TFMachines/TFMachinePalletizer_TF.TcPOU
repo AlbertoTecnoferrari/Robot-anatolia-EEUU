@@ -223,6 +223,7 @@ VAR
 	TimerSirenaOFF_Segnalazioni : REAL;
 	In_GiCavallete: UINT;
 	OkEstacionFinPiking: BOOL;
+	CavalletesEstacionesRobot: INT;
 END_VAR
 
 ]]></Declaration>
@@ -248,6 +249,30 @@ IF NOT Init THEN
 END_IF
 PosRobot := 0 ;
 RobotWorkAreaCavallete := FALSE ;
+
+NuEstacionesConCavallete := 0;	
+FOR CavalletesEstacionesRobot := 1 TO MAXAREAPRESENT DO 
+	IF	HMI_WorkAreaDataPicking[CavalletesEstacionesRobot].Typology = CAVALLETTO THEN 
+		PosCavalleteEnRobot[CavalletesEstacionesRobot] := e_Tipo_Pallet.CAVALLETTO ;
+		CoordenadaPasillo0_PosRobot_Y 		:= WorkArea^[CavalletesEstacionesRobot].Y + OFFSET_POSTAZIONE_LEGNO   
+														-	Dimensioni_Pinza.Spessore - INGOMBRO_RISCONTRO_FRAME  ;		
+		CoordenadaPasillo180_PosRobot_Y 	:= MAX (CoordenadaPasillo180_PosRobot_Y 
+													, WorkArea^[CavalletesEstacionesRobot].Y + OFFSET_POSTAZIONE_LEGNO  
+																	+ Dimensioni_Pinza.Spessore + INGOMBRO_RISCONTRO_FRAME 
+																			+ RequestPickingListFromHMIWorkArea[CavalletesEstacionesRobot].SupportVertCav.YDim) ;	
+		CoordenadaPasillo0_Y :=  MAX(  CoordenadaPasillo_Ppick0_Y ,CoordenadaPasillo0_Pplace_Y , CoordenadaPasillo0_PosRobot_Y ) ;
+		CoordenadaPasillo180_Y :=  MAX(  CoordenadaPasillo180_Pplace_Y ,CoordenadaPasillo180_Ppick0_Y ,CoordenadaPasillo180_PosRobot_Y) ;
+		NuEstacionesConCavallete := NuEstacionesConCavallete + 1 ;
+		ELSE 
+		PosCavalleteEnRobot[CavalletesEstacionesRobot] := 0 ;		 
+	
+	END_IF	 
+		 
+END_FOR
+
+
+
+
 
 IF NuEstacionesPiking > 1  THEN
 	MultiplesCavalletesReceta := TRUE ;
@@ -4605,6 +4630,15 @@ END_IF	  ]]></ST>
     <LineIds Name="TFMachinePalletizer_TF">
       <LineId Id="112080" Count="19" />
       <LineId Id="115838" Count="0" />
+      <LineId Id="118036" Count="3" />
+      <LineId Id="118053" Count="1" />
+      <LineId Id="118057" Count="0" />
+      <LineId Id="118056" Count="0" />
+      <LineId Id="118058" Count="2" />
+      <LineId Id="118048" Count="1" />
+      <LineId Id="118041" Count="5" />
+      <LineId Id="118032" Count="3" />
+      <LineId Id="118031" Count="0" />
       <LineId Id="115847" Count="0" />
       <LineId Id="115846" Count="0" />
       <LineId Id="115852" Count="0" />

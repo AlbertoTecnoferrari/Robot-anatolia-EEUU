@@ -269,6 +269,13 @@ VAR_GLOBAL
 	EjexEnPosicion: LREAL;
 	Ok_sensores_Tastator_Fb: BOOL;
 	HabilitaEsPiezasAlInicio: BOOL;
+	
+	PosicionPasillo_GradosCoger: BOOL;
+	PosicionPasillo_EnGradosDejar: BOOL;
+	
+	CaballeteEntrayectoria					: UINT;
+	DebugDepLastra_25_						: UINT;
+	
 END_VAR
 
 VAR_GLOBAL PERSISTENT
@@ -428,14 +435,20 @@ VAR_GLOBAL PERSISTENT
 	MultiplesCavalletesReceta							: BOOL ;
 	NuEstacionesPiking									: UINT ;
 	NuEstacionPiking									: UINT ;
+	NuEstacionesConCavallete							: UINT ;
 	PosCavalleteOrdenPikin								: ARRAY [1..MAXAREA] OF e_Tipo_Pallet ;
+	PosCavalleteEnRobot									: ARRAY [1..MAXAREA] OF e_Tipo_Pallet ;
+	
+	CoordenadaPasillo0_Y								: LREAL ;
+	CoordenadaPasillo180_Y								: LREAL ;
+	
+	CoordenadaPasillo0_PosRobot_Y						: LREAL ;
+	CoordenadaPasillo180_PosRobot_Y						: LREAL ;
 	
 	CoordenadaPasillo_Ppick0_Y							: LREAL ;
-	CoordenadaPasillo0_Y								: LREAL ;
 	CoordenadaPasillo0_Pplace_Y							: LREAL ;
 	
 	CoordenadaPasillo180_Ppick0_Y						: LREAL ;
-	CoordenadaPasillo180_Y								: LREAL ;
 	CoordenadaPasillo180_Pplace_Y						: LREAL ;
 	
 	CoordenadaPosGiroPieza_X							: LREAL ;
