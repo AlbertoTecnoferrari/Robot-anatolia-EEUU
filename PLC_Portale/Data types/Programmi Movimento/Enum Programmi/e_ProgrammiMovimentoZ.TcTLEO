@@ -27,8 +27,8 @@ TYPE e_ProgrammiMovimentoZ :
 	
 	Z_PosFuoriIngombroCaricoLastra					:= 126,
 	Z_PosPostScarico								:= 127,
-	Z_PosFuoriIngombroCaricoLastraPlataforma		:= 128,
-	Z_PosFuoriIngombroVuotoLastraPlataforma			:= 129
+	Z_PosFuoriIngombroCaricoLastraPlataforma		:= 128, (*Añadido para el trabajo en plataforma sorteando caballete*)
+	Z_PosFuoriIngombroVuotoLastraPlataforma			:= 129 (*Añadido para el trabajo en plataforma sorteando caballete*)
 );
 END_TYPE
 ]]></Declaration>
