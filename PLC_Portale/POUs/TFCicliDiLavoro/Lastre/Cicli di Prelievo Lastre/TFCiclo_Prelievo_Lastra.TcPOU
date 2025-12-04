@@ -139,6 +139,14 @@ IF NOT InterrompiCiclo THEN
 					ELSE
 					Ciclo^.Passo := 20;	
 				END_IF
+				
+				(*paso en en el que se queda saliendo con ciclo vertcal y cambia al horizontal en la posicion coger*)
+			28 : 
+				Ciclo^.Passo := 20;	
+				
+				(*paso en en el que se queda saliendo con ciclo vertcal y cambia al horizontal en la posicion coger*)
+			31 : 
+				Ciclo^.Passo := 20;	
 			(* Case 120 - BUSQUEDA PASILLO CABALLETES EN EL RECORRIDO*)	
 			120:
 				Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato 			:= DA_ESEGUIRE;
@@ -1546,6 +1554,9 @@ END_IF]]></ST>
       <LineId Id="414" Count="0" />
       <LineId Id="514" Count="3" />
       <LineId Id="417" Count="0" />
+      <LineId Id="518" Count="3" />
+      <LineId Id="523" Count="2" />
+      <LineId Id="522" Count="0" />
       <LineId Id="420" Count="1" />
       <LineId Id="423" Count="1" />
       <LineId Id="422" Count="0" />
