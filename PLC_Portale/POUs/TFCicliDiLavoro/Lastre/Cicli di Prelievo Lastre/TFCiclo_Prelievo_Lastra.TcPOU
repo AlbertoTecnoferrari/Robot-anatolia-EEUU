@@ -53,7 +53,7 @@ END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[//Decido qualce ciclo eseguire
-IF Mission^.JPick >= 87 AND Mission^.JPick <= 93 THEN//Se il deposito è a 90 gradi... quindi in orizzontale
+IF Mission^.JPick >= 87 AND Mission^.JPick <= 93 AND  WorkAreaState[PosRobot].Supporto.Tipologia <> CAVALLETTO THEN//Se il deposito è a 90 gradi... quindi in orizzontale
 	Orizzontale();
 ELSE//Se ho deposito in verticale...
 	Verticale();
@@ -1112,8 +1112,8 @@ IF NOT InterrompiCiclo THEN
 						((Programma_Y[Y_PosPasillo0grados].Stato 	= TERMINATO AND PosicionJActual = 0) OR
 						(Programma_Y[Y_PosPasillo180grados].Stato 	= TERMINATO AND PosicionJActual = 180)) AND 
 						Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = TERMINATO AND
-						((Programma_J[Pos0TrasporteCavallete].Stato 			= TERMINATO AND PosicionJOrigen = 0) OR
-						(Programma_J[Pos180TrasporteCavallete].Stato 			= TERMINATO AND PosicionJOrigen = 180))	THEN 
+						((Programma_J[Pos0TrasporteCavallete].Stato 			= TERMINATO AND ProgramaEjes.EjeJ = 0) OR
+						(Programma_J[Pos180TrasporteCavallete].Stato 			= TERMINATO AND ProgramaEjes.EjeJ = 180))	THEN 
 						
 						IF WorkAreaState[PosRobot].Supporto.Tipologia = BUNDLE AND PosicionJActual <> PosicionJDestino THEN
 							
