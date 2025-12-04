@@ -456,7 +456,7 @@ VAR_GLOBAL PERSISTENT
 	CoordenadaFueraIngombroSinPiezaPlataforma_Z			: LREAL ;
 	CoordenadaFueraIngombroConPiezaPlataforma_Z			: LREAL ;	
 
-	
+	pruevaPlano											: BOOL;
 	
 	NuPosGuiroPiking									: UINT ;
 	PIezaAgarrada										: BOOL ;

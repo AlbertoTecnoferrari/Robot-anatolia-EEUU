@@ -28,7 +28,7 @@ VAR
 	StepInto: BOOL;
 	PinzaInPresa : BOOL;
 	PinzaVerticale : BOOL;
-	pruevaPlano: BOOL;
+	
 END_VAR
 ]]></Declaration>
     <Implementation>
