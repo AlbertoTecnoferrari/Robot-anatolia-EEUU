@@ -262,6 +262,9 @@ FOR CavalletesEstacionesRobot := 1 TO MAXAREAPRESENT DO
 																			+ RequestPickingListFromHMIWorkArea[CavalletesEstacionesRobot].SupportVertCav.YDim) ;	
 		CoordenadaPasillo0_Y :=  MAX(  CoordenadaPasillo_Ppick0_Y ,CoordenadaPasillo0_Pplace_Y , CoordenadaPasillo0_PosRobot_Y ) ;
 		CoordenadaPasillo180_Y :=  MAX(  CoordenadaPasillo180_Pplace_Y ,CoordenadaPasillo180_Ppick0_Y ,CoordenadaPasillo180_PosRobot_Y) ;
+		
+		CoordenadaFueraIngombroSinPiezaPlataforma_Z := WorkArea^[1].Z + Dimensioni_Pinza.Spessore + WorkFootprint^[6].Z + Dimensioni_Pinza.Larghezza /2;
+		CoordenadaFueraIngombroConPiezaPlataforma_Z := WorkArea^[1].Z + Dimensioni_Pinza.Spessore + WorkFootprint^[6].Z + MAX( Dimensioni_Pinza.Larghezza /2 ,Mission^.YDim/2) ;
 		NuEstacionesConCavallete := NuEstacionesConCavallete + 1 ;
 		ELSE 
 		PosCavalleteEnRobot[CavalletesEstacionesRobot] := 0 ;		 
@@ -270,9 +273,46 @@ FOR CavalletesEstacionesRobot := 1 TO MAXAREAPRESENT DO
 		 
 END_FOR
 
+IF PosRobot < Mission^.PPick THEN 
+	FOR CaballeteEntrayectoria := PosRobot TO Mission^.PPick  DO
+		IF PosCavalleteEnRobot[CaballeteEntrayectoria] = CAVALLETTO THEN 
+			PosicionPasillo_GradosCoger := TRUE ;
+			EXIT ;
+		ELSE
+			PosicionPasillo_GradosCoger := FALSE ;	
+		END_IF
+	END_FOR
+ELSIF PosRobot > Mission^.PPick THEN 
+	FOR CaballeteEntrayectoria := PosRobot TO Mission^.PPick BY -1 DO
+		IF PosCavalleteEnRobot[CaballeteEntrayectoria] = CAVALLETTO THEN 
+			PosicionPasillo_GradosCoger := TRUE ;
+			EXIT ;
+		ELSE
+			PosicionPasillo_GradosCoger := FALSE ;	
+		END_IF
+	END_FOR
+					
+END_IF
 
-
-
+IF PosRobot < Mission^.PPlace THEN 
+	FOR CaballeteEntrayectoria := PosRobot TO Mission^.PPlace  DO
+		IF PosCavalleteEnRobot[CaballeteEntrayectoria] = CAVALLETTO THEN 
+			PosicionPasillo_EnGradosDejar := TRUE ;
+			EXIT ;
+		ELSE
+			PosicionPasillo_EnGradosDejar := FALSE ;	
+		END_IF
+	END_FOR
+ELSIF PosRobot > Mission^.PPlace THEN 
+	FOR CaballeteEntrayectoria := PosRobot TO Mission^.PPlace BY -1 DO
+		IF PosCavalleteEnRobot[CaballeteEntrayectoria] = CAVALLETTO THEN 
+			PosicionPasillo_EnGradosDejar := TRUE ;
+			EXIT ;
+		ELSE
+			PosicionPasillo_EnGradosDejar := FALSE ;	
+		END_IF
+	END_FOR
+END_IF	
 
 IF NuEstacionesPiking > 1  THEN
 	MultiplesCavalletesReceta := TRUE ;
@@ -3752,11 +3792,18 @@ IF WorkFlow[NumeroWF].Enable THEN
 				TFProgramma_Ciclo_Lastra.Quota_Prelievo_Lastra_Z 					:= MAX(Traiettoria^.StartPoint.Z,AxisPar_Z.MinPosition+1);
 				TFProgramma_Ciclo_Lastra.Quota_StartLenta_Deposito_Lastra_Z			:= Traiettoria^.PuntoDiApproccioEndPoint.Z;
 				TFProgramma_Ciclo_Lastra.Quota_Deposito_Lastra_Z					:= MAX(Traiettoria^.EndPoint.Z,AxisPar_Z.MinPosition+1);
-				TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_ConCarico_Z			:= QuotaFuoriIngombro_Z_ConPEZZO;
-				TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_SenzaCarico_Z			:= QuotaFuoriIngombro_Z_AVUOTO;
+				IF NOT PosicionPasillo_GradosCoger THEN 
+					TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_ConCarico_Z			:= QuotaFuoriIngombro_Z_ConPEZZO;
+					TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_SenzaCarico_Z			:= QuotaFuoriIngombro_Z_AVUOTO;
+				ELSIF PosicionPasillo_GradosCoger AND WorkAreaState^[Mission^.PPick].Supporto.Tipologia = CASSA_STANDARD THEN 
+					TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_ConCarico_Z			:= CoordenadaFueraIngombroConPiezaPlataforma_Z;
+					TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_SenzaCarico_Z			:= CoordenadaFueraIngombroSinPiezaPlataforma_Z;	
+				END_IF
+				
 				TFProgramma_Ciclo_Lastra.Quota_Distacco_Lastra_Z					:= Traiettoria^.PuntoDiPostPosizionamentoStartPoint.Z;
-				TFProgramma_Ciclo_Lastra.Quota_PostScarico							:= Z_Riposo;	
-			
+				TFProgramma_Ciclo_Lastra.Quota_PostScarico							:= Z_Riposo;
+				TFProgramma_Ciclo_Lastra.Quota_fueraIngombroSinPiezaPlano			:= CoordenadaFueraIngombroSinPiezaPlataforma_Z;	
+				TFProgramma_Ciclo_Lastra.Quota_fueraIngombroConPiezaPlano			:= CoordenadaFueraIngombroConPiezaPlataforma_Z ;	
 				(*J*)
 				TFProgramma_Ciclo_Lastra.Quota_Rotazione_Prelievo_Lastra 			:= Traiettoria^.StartPoint.J;
 				TFProgramma_Ciclo_Lastra.Quota_Rotazione_Deposito_Lastra 			:= Traiettoria^.EndPoint.J;
@@ -4053,24 +4100,31 @@ IF WorkFlow[NumeroWF].Enable THEN
 				TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_Y 					:= QuotaFuoriIngombro_Y_ConCARICO;//DEVE ESSERE GUALE A QUELLE DEL CORRIDOIO
 				TFProgramma_Ciclo_Lastra.Quota_PasilloCavallete0GradosY             := CoordenadaPasillo0_Y ;
 				TFProgramma_Ciclo_Lastra.Quota_PasilloCavallete1800GradosY          := CoordenadaPasillo180_Y ;
+				TFProgramma_Ciclo_Lastra.Quota_Posicion_Giro_Pinza					:= WorkSpace^.Y / 2 + 900;
 			
 				(*Z*)
 				TFProgramma_Ciclo_Lastra.Quota_StartLenta_Prelievo_Lastra_Z 		:= MAX(Traiettoria^.PuntoDiApproccioStartPoint.Z,AxisPar_Z.MinPosition+1);
 				TFProgramma_Ciclo_Lastra.Quota_Prelievo_Lastra_Z 					:= MAX(Traiettoria^.StartPoint.Z,AxisPar_Z.MinPosition+1);
 				TFProgramma_Ciclo_Lastra.Quota_StartLenta_Deposito_Lastra_Z			:= Traiettoria^.PuntoDiApproccioEndPoint.Z;
 				TFProgramma_Ciclo_Lastra.Quota_Deposito_Lastra_Z					:= MAX(Traiettoria^.EndPoint.Z,AxisPar_Z.MinPosition+1);
-				TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_ConCarico_Z			:= QuotaFuoriIngombro_Z_ConPEZZO;
-				TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_SenzaCarico_Z			:= QuotaFuoriIngombro_Z_AVUOTO;
+				
+				IF NOT PosicionPasillo_GradosCoger THEN 
+					TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_ConCarico_Z			:= QuotaFuoriIngombro_Z_ConPEZZO;
+					TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_SenzaCarico_Z			:= QuotaFuoriIngombro_Z_AVUOTO;
+				ELSIF PosicionPasillo_GradosCoger AND WorkAreaState^[Mission^.PPlace].Supporto.Tipologia = CASSA_STANDARD THEN
+					TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_ConCarico_Z			:= CoordenadaFueraIngombroConPiezaPlataforma_Z;
+					TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_SenzaCarico_Z			:= CoordenadaFueraIngombroSinPiezaPlataforma_Z;
+				END_IF
 				TFProgramma_Ciclo_Lastra.Quota_Distacco_Lastra_Z					:= Traiettoria^.PuntoDiPostPosizionamentoStartPoint.Z;
-				TFProgramma_Ciclo_Lastra.Quota_PostScarico							:= Z_Riposo;	
-			
+				TFProgramma_Ciclo_Lastra.Quota_PostScarico							:= Z_Riposo;
+				TFProgramma_Ciclo_Lastra.Quota_fueraIngombroConPiezaPlano			:= CoordenadaFueraIngombroConPiezaPlataforma_Z ;	
+				TFProgramma_Ciclo_Lastra.Quota_fueraIngombroSinPiezaPlano			:= CoordenadaFueraIngombroSinPiezaPlataforma_Z;
 				(*J*)
 				TFProgramma_Ciclo_Lastra.Quota_Rotazione_Prelievo_Lastra 			:= Traiettoria^.StartPoint.J;
 				TFProgramma_Ciclo_Lastra.Quota_Rotazione_Deposito_Lastra 			:= Traiettoria^.EndPoint.J;
 				TFProgramma_Ciclo_Lastra.Quota_Rotazione_StartTasteggio_Lastra		:= Traiettoria^.PuntoDiApproccioStartPoint.J;
 				TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_J						:= QuotaFuoriIngombro_J_ConCARICO;
 				TFProgramma_Ciclo_Lastra.Quota_Rotazione_Sfogliatura 				:= Traiettoria^.StartPoint.J + HMI_GradiSfogliaturaJ;
-				TFProgramma_Ciclo_Lastra.Quota_Posicion_Giro_Pinza					:= WorkSpace^.Y / 2 +900;
 				TFProgramma_Ciclo_Lastra();
 				CommandSTEP := FALSE;
 				TFWorkFlowCase(ADR(WorkFlow[NumeroWF]),30,WorkflowCase_JMP);	// Case con FB CON interpolazione
@@ -4636,8 +4690,14 @@ END_IF	  ]]></ST>
       <LineId Id="118056" Count="0" />
       <LineId Id="118058" Count="2" />
       <LineId Id="118048" Count="1" />
+      <LineId Id="118061" Count="2" />
       <LineId Id="118041" Count="5" />
-      <LineId Id="118032" Count="3" />
+      <LineId Id="118032" Count="1" />
+      <LineId Id="118064" Count="0" />
+      <LineId Id="118083" Count="15" />
+      <LineId Id="118081" Count="1" />
+      <LineId Id="118034" Count="1" />
+      <LineId Id="118099" Count="17" />
       <LineId Id="118031" Count="0" />
       <LineId Id="115847" Count="0" />
       <LineId Id="115846" Count="0" />
@@ -4791,7 +4851,13 @@ END_IF	  ]]></ST>
       <LineId Id="196" Count="1" />
       <LineId Id="43" Count="4" />
       <LineId Id="49" Count="0" />
-      <LineId Id="53" Count="10" />
+      <LineId Id="203" Count="0" />
+      <LineId Id="53" Count="1" />
+      <LineId Id="206" Count="2" />
+      <LineId Id="204" Count="1" />
+      <LineId Id="55" Count="1" />
+      <LineId Id="202" Count="0" />
+      <LineId Id="57" Count="6" />
       <LineId Id="194" Count="0" />
       <LineId Id="64" Count="1" />
       <LineId Id="193" Count="0" />
@@ -4817,8 +4883,18 @@ END_IF	  ]]></ST>
       <LineId Id="284" Count="0" />
       <LineId Id="287" Count="0" />
       <LineId Id="165" Count="8" />
-      <LineId Id="276" Count="1" />
-      <LineId Id="174" Count="17" />
+      <LineId Id="276" Count="0" />
+      <LineId Id="288" Count="0" />
+      <LineId Id="277" Count="0" />
+      <LineId Id="174" Count="4" />
+      <LineId Id="291" Count="1" />
+      <LineId Id="179" Count="1" />
+      <LineId Id="293" Count="0" />
+      <LineId Id="295" Count="1" />
+      <LineId Id="294" Count="0" />
+      <LineId Id="181" Count="1" />
+      <LineId Id="289" Count="0" />
+      <LineId Id="183" Count="7" />
       <LineId Id="272" Count="0" />
       <LineId Id="192" Count="14" />
       <LineId Id="273" Count="2" />

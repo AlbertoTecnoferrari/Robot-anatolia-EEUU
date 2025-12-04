@@ -113,7 +113,7 @@ IF NOT InterrompiCiclo THEN
 					Ciclo^.Passo := 12;					
 				END_IF
 			12:
-				IF PosRobot < Mission^.PPick THEN 
+				(*IF PosRobot < Mission^.PPick THEN 
 					FOR CaballeteEntrayectoria := PosRobot TO Mission^.PPick  DO
 						IF PosCavalleteEnRobot[CaballeteEntrayectoria] = CAVALLETTO THEN 
 							PosicionPasillo_GradosCoger := TRUE ;
@@ -132,9 +132,9 @@ IF NOT InterrompiCiclo THEN
 						END_IF
 					END_FOR
 					
-				END_IF
+				END_IF *)
 				
-				IF PosicionPasillo_GradosCoger THEN 
+				IF PosicionPasillo_GradosCoger and PosRobot <> Mission^.PPick THEN 
 					Ciclo^.Passo := 120;	
 					ELSE
 					Ciclo^.Passo := 20;	
@@ -1061,7 +1061,7 @@ IF NOT InterrompiCiclo THEN
 					Programma_Y[Y_PosgiroPieza].Stato = INTERROTTO OR 
 					Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = INTERROTTO OR 
 					(Programma_J[Pos0TrasporteCavallete].Stato = INTERROTTO AND PosicionJSalida = 0 )OR
-					(Programma_J[Pos180TrasporteCavallete].Stato = INTERROTTO AND PosicionJSalida = 180)  AND PosicionJSalida <> PosicionJDestino AND PosicionJDestino <> 90 THEN 
+					(Programma_J[Pos180TrasporteCavallete].Stato = INTERROTTO AND PosicionJSalida = 180)  AND PosicionJActual <> PosicionJDestino AND PosicionJDestino <> 90 THEN 
 						Ciclo^.Passo := 29;
 				ELSE	
 					IF Programma_X[X_PosStartLentaPrelievoLastra].Stato = TERMINATO AND
@@ -1069,7 +1069,7 @@ IF NOT InterrompiCiclo THEN
 						Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = TERMINATO AND
 						
 						((Programma_J[Pos0TrasporteCavallete].Stato = TERMINATO AND PosicionJSalida = 0 )OR
-						(Programma_J[Pos180TrasporteCavallete].Stato = TERMINATO AND PosicionJSalida = 180) ) AND PosicionJSalida <> PosicionJDestino AND PosicionJDestino <> 90 THEN 
+						(Programma_J[Pos180TrasporteCavallete].Stato = TERMINATO AND PosicionJSalida = 180) ) AND PosicionJActual <> PosicionJOrigen AND PosicionJDestino <> 90 THEN 
 						// Muevo El Eje J Cota De DejarPieza
 						Programma_J[J_PosFuoriIngombro].Stato 						:= DA_ESEGUIRE;
 						Programma_J[J_PosFuoriIngombro].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;

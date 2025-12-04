@@ -15,13 +15,13 @@ VAR_GLOBAL CONSTANT
 	INTERPOLAZIONE_VIRTUALE_VIRTALE				: INT := 2; (* Indica che è abilitata l'interpolazione "Virtuale" dell'asse *)
 	
 	(* Tipo HOMING *)
-	HOMING_STANDARD				: INT := 1;//Indica l'homing standard con l'uso del sensore
-	HOMING_TORQUE				: INT := 2;//Indica l'homing con l'uso del limite di coppia e controllo dell'errore di inseguimento
+	HOMING_STANDARD								: INT := 1;//Indica l'homing standard con l'uso del sensore
+	HOMING_TORQUE								: INT := 2;//Indica l'homing con l'uso del limite di coppia e controllo dell'errore di inseguimento
 
 	(* Tipi di Encoder *)
-	HOMING_ASSE_PINZA    	: INT := 4; //indica il reset x l'asse K quando si fa il cambio manipolatori
+	HOMING_ASSE_PINZA    						: INT := 4; //indica il reset x l'asse K quando si fa il cambio manipolatori
 		
-	SupportoVuoto 			: TFMachinePalletizer_Pallet;
+	SupportoVuoto 								: TFMachinePalletizer_Pallet;
 	
 	
 END_VAR
@@ -452,6 +452,12 @@ VAR_GLOBAL PERSISTENT
 	CoordenadaPasillo180_Pplace_Y						: LREAL ;
 	
 	CoordenadaPosGiroPieza_X							: LREAL ;
+	
+	CoordenadaFueraIngombroSinPiezaPlataforma_Z			: LREAL ;
+	CoordenadaFueraIngombroConPiezaPlataforma_Z			: LREAL ;	
+
+	
+	
 	NuPosGuiroPiking									: UINT ;
 	PIezaAgarrada										: BOOL ;
 	WaCavalleteEnPiking									: INT;
