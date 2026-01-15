@@ -156,7 +156,7 @@ IF MachinePalletizerInitVariables THEN
 
 	ORDINE_DISPOSIZIONE_POSTAZIONI		:= CRESCENTE;
 	
-	OFFSET_POSTAZIONE_LEGNO 	:= 1330;// 1200 + 150 anatolia EEUU Offset filo fisso per legni rispetto al filo del bundle che è la quota di riferimento della WORKAREA lungo Y
+	OFFSET_POSTAZIONE_LEGNO 	:= 1320;// estaba 1330 14-06- 2026 1200 + 150 anatolia EEUU Offset filo fisso per legni rispetto al filo del bundle che è la quota di riferimento della WORKAREA lungo Y
 	OFFSET_POSTAZIONE_TELAIO 	:= 3260 ; // estaba 3210 pero hay que sumarle 50, 3415 ; //Hay que poner 3125 hay una diferencia 290 sobre la medida real que es 3415//Offset filo fisso per TELAI rispetto al filo del bundle che è la quota di riferimento della WORKAREA lungo Y
 	
 	INGOMBRO_RISCONTRO_BUNDLE := 100;
@@ -469,9 +469,9 @@ IF MachinePalletizerInitDone THEN
 	AxisPar_Y.JOGDec := AxisNominalPar_Y.MaximumDeceleration;
 	AxisPar_Y.Jerk := AxisNominalPar_Y.DefaultJerk;
 	AxisPar_Y.MaxPosition := 3300;
-	AxisPar_Y.HomeDefine := 535.0;
-	AxisPar_Y.HomePosition := 535.0;
-	AxisPar_Y.MinPosition := 534;
+	AxisPar_Y.HomeDefine := 510.0;          // Original 535.0;
+	AxisPar_Y.HomePosition := 510;         // Original 535.0;
+	AxisPar_Y.MinPosition := 509;         // Original 534.0;
 	AxisPar_Y.HomeVelocity := 30;
 	
 	AxisPar_Z.Acc := AxisNominalPar_Z.MaximumAcceleration;
