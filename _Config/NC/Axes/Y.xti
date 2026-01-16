@@ -1419,6 +1419,7 @@ External Setpoint Generation:
 				<SoftEndMinControl Enable="true" Range="511"/>
 				<SoftEndMaxControl Enable="true" Range="3300"/>
 				<Inc RefSearchInverse="true" RefSyncInverse="false"/>
+				<ParameterChanged>35</ParameterChanged>
 			</EncPara>
 			<Vars VarGrpType="1">
 				<Name>Inputs</Name>

@@ -2181,7 +2181,7 @@ IF LatoPrelievo = 180 THEN
 			Mission^.ZPickApproach		:= Mission^.ZPick;
 			ELSE
 				
-			Mission^.YPick 				:= Mission^.YPick (* - (45)*) ; //(Dimensioni_Pinza.DimTraveVerticale /2) (*-80*);	// modificado = 200
+			Mission^.YPick 				:= Mission^.YPick - 25  (* - (45)*) ; //(Dimensioni_Pinza.DimTraveVerticale /2) (*-80*);	// modificado = 200
  			Mission^.ZPick				:= Mission^.ZPick +(30) ;//+ 15 ;
 			Mission^.ZPickApproach		:= Mission^.ZPick;
 		 END_IF
@@ -2218,11 +2218,11 @@ ELSIF LatoPrelievo = 0 THEN
 	
 	Z_PuntoPrelievo180Bundle    := Mission^.ZPick ;
 	IF Mission^.YDim  < 1300 THEN
-			Mission^.YPick 				:= Mission^.YPick +100 ;   //pequeña a 0                     // + 50 (*+ 50 *);
+			Mission^.YPick 				:= Mission^.YPick ; // +100 ;   //pequeña a 0                     // + 50 (*+ 50 *);
 			Mission^.ZPick				:= Mission^.ZPick + (20) ; // pieza pequeña
 			Mission^.ZPickApproach		:= Mission^.ZPick;
 		ELSE
-			Mission^.YPick 				:= Mission^.YPick  + 100; // + 50 (*+ 50 *);
+			Mission^.YPick 				:= Mission^.YPick + (Dimensioni_Pinza.DimTraveVerticale /2) ; //+ 100; // + 50 (*+ 50 *);
 			Mission^.ZPick				:= Mission^.ZPick + 12 ;
 			Mission^.ZPickApproach		:= Mission^.ZPick;	
 	END_IF
@@ -2309,7 +2309,7 @@ ELSIF LatoDeposito = 0 THEN
 	//@@@@@@@@@@@@@@@@@@@@@@Para Quitar@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 	//HMI_OffsetDepositoLastra.Z0 :=HMI_OffsetDepositoLastra.Z180 +10 ;
 	//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-	TFWAM_CreaMissione_DepLastraDaWA.Offset_Pallet_Y_0 := HMI_OffsetDepositoLastra.Y0;
+	TFWAM_CreaMissione_DepLastraDaWA.Offset_Pallet_Y_0 := HMI_OffsetDepositoLastra.Y0 ;
 	TFWAM_CreaMissione_DepLastraDaWA.Offset_Pallet_Z_0 := HMI_OffsetDepositoLastra.Z0;
 	TFWAM_CreaMissione_DepLastraDaWA.Offset_Pallet_Z_90  := 0;
 	AngoloDepositoLastra := 1;
