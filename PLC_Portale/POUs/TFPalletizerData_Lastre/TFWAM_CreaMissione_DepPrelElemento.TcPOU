@@ -941,7 +941,7 @@ CASE VERSO_PALLETTIZZATORE OF
 					END_IF
 					//Posizionamento lungo Y lato 180°
 					IF Apprendimento.Y.Lato180.Stato = APPRENDIMENTO_ESEGUITO AND Temp_Bool[20] THEN
-						Quota_DestY := Apprendimento.Y.Lato180.QuotaRilevata;
+						Quota_DestY := Apprendimento.Y.Lato180.QuotaRilevata - 20;
 					END_IF
 					//Posizionamento lungo Z
 					IF Apprendimento.Z.Lato180.Stato = APPRENDIMENTO_ESEGUITO THEN
@@ -971,8 +971,8 @@ CASE VERSO_PALLETTIZZATORE OF
 									Offset_Postazione_X + 				(* Offset Postazione *)
 									Offset_Pallet_X_0;// +					(* Offset Deposito Direzione X del pallet *)
 									//Quota_FormaturaX;					(* Quota di deposito X da Formatura *)
-				
-					Quota_DestY := Quota_PostY + 						(* Quota Y Postazione *)
+				// Añadido mitad trabersa 15_1_2026
+					Quota_DestY := Quota_PostY + (Dimensioni_Pinza.DimTraveVerticale /2 -25 ) + 						(* Quota Y Postazione *)
 						(-MAX(IngombroDestinazioneY_Pos ,Dimensioni_Pinza.Spessore)) +
 									Offset_Postazione_Y - 				(* Offset Postazione *)																								
 									Offset_Pallet_Y_0 -					(* Offset Deposito Direzione Y del pallet *)
