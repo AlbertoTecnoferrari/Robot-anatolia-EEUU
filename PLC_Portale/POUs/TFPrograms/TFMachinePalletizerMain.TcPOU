@@ -1015,8 +1015,8 @@ END_IF
 IF NOT FROM_HMI_PAL.HMI_AbilitaSimulazioneAVuoto THEN
 	FOR i:=1 TO MAXAREAPRESENT DO
 		//####################################################
-		IF I_PresenzaSupporto[i] OR I_PresenzaBundle[i]OR I_PresenzaCentrale[i]  THEN I_PHPresenzaPallet[i] := TRUE; END_IF
-		IF NOT I_PresenzaSupporto[i] AND NOT I_PresenzaBundle[i] AND NOT I_PresenzaCentrale[i] THEN I_PHPresenzaPallet[i] := FALSE; END_IF	
+		IF (I_PresenzaSupporto[i] OR I_PresenzaBundle[i]OR I_PresenzaCentrale[i] and false )  OR  HMI_WorkAreaDataPicking[i].Typology <> 4 THEN I_PHPresenzaPallet[i] := TRUE; END_IF
+		IF (NOT I_PresenzaSupporto[i] AND NOT I_PresenzaBundle[i] AND NOT I_PresenzaCentrale[i] AND FALSE )OR  HMI_WorkAreaDataPicking[i].Typology = 4   THEN I_PHPresenzaPallet[i] := FALSE; END_IF	
 		//####################################################
 		MachinePalletizer_TF.IN.PX_WorkArea[i] := I_PHPresenzaPallet[i];
 		//MachinePalletizerLGV.PX_WorkArea[i] := I_PHPresenzaPallet[i];
@@ -4661,6 +4661,10 @@ IF MachinePalletizer_TF.IN.Mode.Man AND
 					MEMSET(destAddr := ADR(TFFormacionCavalleteCalculada),fillByte := 0 , n := SIZEOF(TFFormacionCavalleteCalculada));
 					MEMSET(destAddr := ADR(TFCalcoloFormaturaWA),fillByte := 0 , n := SIZEOF(TFCalcoloFormaturaWA));
 					MEMSET(destAddr := ADR(HMI_Forming_FormaturaAttivataWa),fillByte := 0 , n := SIZEOF(HMI_Forming_FormaturaAttivataWa));
+					// 
+					MEMSET(destAddr := ADR(GestionCargaCaballete),fillByte := 0 , n := SIZEOF(GestionCargaCaballete));	
+					MEMSET(destAddr := ADR(GestionDescargaCaballete),fillByte := 0 , n := SIZEOF(GestionDescargaCaballete));		
+					//
 						IF HMi_DimensionesPiezasWorkAreaDeposito[1].Dim_Horizontal.XDim = 0 AND HMi_DimensionesPiezasWorkAreaDeposito[1].DimPieza_LadoA.XDim = 0
 							AND HMi_DimensionesPiezasWorkAreaDeposito[1].DimPieza_LadoB.XDim = 0 THEN 
 								MEMSET(destAddr := ADR(HMi_DimensionesPiezasWorkAreaDeposito),fillByte := 0 , n := SIZEOF(HMi_DimensionesPiezasWorkAreaDeposito));			  
@@ -8838,6 +8842,7 @@ END_IF
       <LineId Id="6709" Count="5" />
       <LineId Id="5174" Count="15" />
       <LineId Id="6480" Count="0" />
+      <LineId Id="6899" Count="3" />
       <LineId Id="6564" Count="0" />
       <LineId Id="6810" Count="2" />
       <LineId Id="6820" Count="0" />
